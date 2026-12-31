@@ -83,7 +83,7 @@ export default function DoctorProfile({ expanded = false }: DoctorProfileProps) 
           <div className="grid gap-5">
             {doctor.education.map((item) => (
               <div key={item.degree} className="grid gap-2 sm:grid-cols-[74px_1fr] sm:gap-4">
-                <span className="justify-self-start rounded-full bg-gold-100 px-3 py-1.5 text-xs font-bold text-gold-700">
+                <span className="inline-flex self-start items-center justify-center rounded-full bg-gold-100 px-3 py-1.5 text-xs font-bold text-gold-700">
                   {item.year}
                 </span>
                 <div>
