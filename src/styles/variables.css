@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Polu Dental Implant Clinic — Centralized Design Tokens
+   Colors sampled directly from the supplied clinic logo:
+   deep teal #01384C, highlight teal #058A9D, warm gold #DEA943
+   Change these variables to rebrand the entire website.
+   ========================================================================== */
+
+:root {
+  /* Brand — Teal */
+  --color-teal-950: #00222e;
+  --color-teal-900: #012a38;
+  --color-teal-800: #01384c; /* Primary deep teal (logo wordmark) */
+  --color-teal-700: #024c63;
+  --color-teal-600: #046c82;
+  --color-teal-500: #058a9d; /* Bright teal (logo emblem gradient) */
+  --color-teal-200: #b8dde2;
+  --color-teal-100: #e3f1f3;
+  --color-teal-50: #f2f8f9;
+
+  /* Brand — Gold */
+  --color-gold-700: #a97921;
+  --color-gold-600: #c69232;
+  --color-gold-500: #dea943; /* Primary gold (logo accent) */
+  --color-gold-400: #e9be69;
+  --color-gold-300: #f4d9a2;
+  --color-gold-100: #fbf3e3;
+
+  /* Neutrals */
+  --color-ink: #0e2b36;
+  --color-text: #38545e;
+  --color-muted: #6d848d;
+  --color-border: #e4e9e9;
+  --color-white: #ffffff;
+  --color-ivory: #faf8f4;
+  --color-ivory-deep: #f2efe8;
+
+  /* Semantic aliases (used throughout components) */
+  --color-primary: var(--color-teal-800);
+  --color-primary-hover: var(--color-teal-700);
+  --color-primary-soft: var(--color-teal-50);
+  --color-accent: var(--color-gold-500);
+  --color-accent-hover: var(--color-gold-600);
+  --color-accent-soft: var(--color-gold-100);
+  --color-bg: var(--color-white);
+  --color-bg-alt: var(--color-ivory);
+  --color-heading: var(--color-ink);
+  --color-body: var(--color-text);
+  --color-on-dark: #f4f8f8;
+
+  /* Gradients */
+  --gradient-teal: linear-gradient(135deg, var(--color-teal-800) 0%, var(--color-teal-500) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-500) 55%, var(--color-gold-700) 100%);
+  --gradient-hero-glow: radial-gradient(circle at 80% 20%, rgba(222, 169, 67, 0.16), transparent 48%);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  --text-3xl: clamp(1.9rem, 1.5rem + 1.8vw, 2.75rem);
+  --text-4xl: clamp(2.5rem, 1.8rem + 3.2vw, 4rem);
+  --text-5xl: clamp(2.9rem, 2rem + 3.4vw, 4.75rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 5.5rem;
+  --space-10: 7rem;
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: clamp(4.5rem, 7vw, 7.5rem);
+  --nav-height: 84px;
+
+  /* Radii & shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 16px rgba(1, 56, 76, 0.05);
+  --shadow-md: 0 14px 40px rgba(1, 56, 76, 0.09);
+  --shadow-lg: 0 28px 70px rgba(1, 56, 76, 0.14);
+  --shadow-gold: 0 10px 30px rgba(222, 169, 67, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
+  --transition-slow: 650ms var(--ease-out);
+}
+
+/* Tighter, more continuous rhythm on phones */
+@media (max-width: 640px) {
+  :root {
+    --section-padding: 3rem;
+  }
+}

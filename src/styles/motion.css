@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Motion & interaction layer — extends the Polu theme without altering it.
+   Every effect is GPU-friendly (transform / opacity) and disabled when the
+   user prefers reduced motion or is on a touch-only device.
+   ========================================================================== */
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.72) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
+@keyframes ambientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -28px, 0) scale(1.08); }
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  100% { transform: translateX(230%) skewX(-20deg); }
+}
+
+@keyframes ribbonScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lineDraw {
+  from { stroke-dashoffset: var(--draw-length, 1000); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scrollCue {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(9px); opacity: 0.35; }
+}
+
+@keyframes checkDraw {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(222, 169, 67, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(222, 169, 67, 0); }
+}
+
+/* Staggered masked text reveal */
+.mask-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.mask-line > span {
+  display: inline-block;
+  transform: translateY(112%);
+  animation: maskRise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes maskRise {
+  to { transform: translateY(0); }
+}
+
+/* Interactive pointer-tracked spotlight on cards */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(222, 169, 67, 0.16),
+    rgba(5, 138, 157, 0.06) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 350ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Sweeping light sheen for primary CTAs */
+.sheen-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-btn::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.sheen-btn:hover::after {
+  animation: sheenSweep 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated SVG stroke drawing */
+.draw-stroke {
+  stroke-dasharray: var(--draw-length, 1000);
+  stroke-dashoffset: var(--draw-length, 1000);
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-drawn .draw-stroke {
+  stroke-dashoffset: 0;
+}
+
+/* Clip-path curtain reveal for imagery */
+.curtain-reveal {
+  clip-path: inset(0 0 100% 0 round var(--radius-xl));
+  transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curtain-reveal.is-revealed {
+  clip-path: inset(0 0 0% 0 round var(--radius-xl));
+}
+
+/* Gold animated hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-400),
+    var(--color-teal-500),
+    var(--color-gold-400),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: hairlineFlow 8s linear infinite;
+}
+
+@keyframes hairlineFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+/* Check draw for honest enquiry feedback */
+.check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkDraw 550ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-line > span,
+  .curtain-reveal,
+  .draw-stroke,
+  .check-draw {
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .gold-hairline,
+  .sheen-btn:hover::after,
+  [class*='ribbonScroll'] {
+    animation: none !important;
+  }
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-card::before,
+  .sheen-btn::after {
+    display: none;
+  }
+}
