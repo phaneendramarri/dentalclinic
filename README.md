@@ -47,18 +47,32 @@ npm run preview
 
 `npm run build` runs `tsc -b` before `vite build`, so type errors fail the build.
 
-### Manual deploy to GitHub Pages
+### Deploy to GitHub Pages from the `gh-pages` branch
 
-```bash
-npm run deploy
-```
+No deploy script or extra package is needed — the built site lives directly on a `gh-pages` branch.
 
-This builds the site, copies `dist/index.html` to `dist/404.html` (so React Router routes work on direct refresh), and publishes `dist` to the `gh-pages` branch via `gh-pages`.
-
-- The script auto-detects your repo subpath from the `origin` remote (`https://github.com/<owner>/<repo>.git` → `base: /<repo>/`) and configures Vite + React Router `basename` accordingly.
-- For a **custom domain** or `<owner>.github.io` site, override with `VITE_BASE=/ npm run deploy`.
-- When connecting a backend later, pass `VITE_API_BASE_URL=https://your-api... npm run deploy` (Vite bakes env vars in at build time).
-- In GitHub repo settings, go to **Pages → Build and deployment → Source: Deploy from a branch**, choose `gh-pages` / `/ (root)`, and save.
+1. Build with the correct base path:
+   - Custom domain or `<owner>.github.io` repo:
+     ```bash
+     npm run build
+     ```
+   - Project site at `https://<owner>.github.io/<repo>/`:
+     ```bash
+     VITE_BASE=/<repo>/ npm run build   # Windows PowerShell: $env:VITE_BASE='/<repo>/'; npm run build
+     ```
+   - Future backend: set `VITE_API_BASE_URL` at build time too (Vite bakes env vars into the bundle).
+2. Copy `dist/index.html` to `dist/404.html` so React Router routes work on direct refresh.
+3. Replace the `gh-pages` branch contents with `dist`:
+   ```bash
+   git checkout --orphan gh-pages
+   git rm -rf .
+   # copy the contents of dist/ into the repo root, then:
+   git add -A
+   git commit -m "Deploy site to GitHub Pages"
+   git checkout main
+   ```
+4. Push both branches: `git push origin main gh-pages`.
+5. In GitHub repo settings: **Pages → Build and deployment → Source: Deploy from a branch**, choose `gh-pages` / `/ (root)`, and save.
 
 ## Folder Structure
 
@@ -66,7 +80,6 @@ This builds the site, copies `dist/index.html` to `dist/404.html` (so React Rout
 .
 ├── index.html                     # SEO metadata, Google Fonts, favicon
 ├── .env.example                   # VITE_API_BASE_URL template
-├── scripts/deploy.mjs             # GitHub Pages build + gh-pages publish
 ├── vite.config.ts                 # React, Tailwind v4 and @ alias
 ├── tsconfig*.json                 # Strict TypeScript configuration
 ├── public/
